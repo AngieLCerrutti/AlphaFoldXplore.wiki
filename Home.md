@@ -12,19 +12,30 @@
 #Predicts the terciary structure of a single protein (or a group of them) by reading a FASTA file.
 #Simplified to default parameters to speed up the process. 
 _#Parameter:_ a string to the file.
-_#Returns:_ a dictionary with the predicted results inside in form of Predicted_results-type objects.
+_#Returns:_ a dictionary with the predicted results inside in form of Prediction_results-type objects.
 #Keys are named from 'p1' to the amount of proteins predicted in a run, up to 'pn' with n proteins.
 #Along with the dictionary, it also downloads several .ZIP files to both your Colab machine and your actual machine if allowed. 
 #Each ZIP file is named with a protein from the original FASTA file, and inside it contains a .json file and a .pdb file. 
 #The .json file may only be used for PAE result exploring, where as the .pdb file allows you to explore the properties of the protein and show it.
 #Additionally, it downloads an .afxt file, which is a simple text file containing the names of the .zip files created from the predictions. 
 #This file can be used to load up the results on a different session.
+
+**load(dir_string)**
+#Reads an .afxt file and its related .zip folders to grab the results.
+#Please keep the .zip file on the same folder as the AlphaFoldXplore Python file.
+_#Parameter:_ a string to the .afxtfile.
+_#Returns:_ a dictionary with the predicted results inside in form of Prediction_results-type objects.
+
+run()
+#Searchs for files on the "input" folder first, and then the main folder if failed. Depending on the first file read, either load() or predict() will run.
+_#Returns:_ a dictionary with the predicted results inside in form of Prediction_results-type objects.
 ```
 
+### Prediction_results
 
-### Predicted_results
+This object is given as the returned value of the ```predict()``` or ```run()``` function.
 
-This object contains information about the prediction of a protein. Contains as properties (in parenthesis the actual name they have):
+It contains information about the prediction of an individual protein. Contains as properties (in parenthesis the actual name they have):
 * The name of the protein (name);
 * The directory the result is actually stored on (directory);
 * The time AlphaFoldXplore spent predicting its structure (time);

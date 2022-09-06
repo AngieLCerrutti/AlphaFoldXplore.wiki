@@ -33,7 +33,7 @@ _#Returns:_ a dictionary with the predicted results inside in form of Prediction
 
 ### Prediction_results
 
-This object is given as the returned value of the ```predict()``` or ```run()``` function.
+This object is given as the returned value of the ```predict()``` or ```run()``` function, and it initially is present inside a dictionary, but it can be safely assigned to other variable.
 
 It contains information about the prediction of an individual protein. Contains as properties (in parenthesis the actual name they have):
 * The name of the protein (name);
@@ -42,13 +42,13 @@ It contains information about the prediction of an individual protein. Contains 
 * Information about the machine used to predict (machine_details).
 
 With that in mind, this is the object you'd ideally want to be doing your result exploring on.  
-You would call an object of this type with ```object_name.method()``` or.
+You would call an object of this type with ```object_name.method()``` or ```object_name.property```.
 Its methods are:
 ```python
 
 plot_pae(optional_object_for_comparison, substract=False)
-#Takes the PAE values of the protein (and another one optionally) by reading .json files and creating heatmaps.
-#Parameters: Another optional Prediction_results object, and a boolean for whether you want to substract both plots or not (will return a single plot with the difference) that defaults to False.
+#Takes the PAE values of the protein (and another one optionally) by reading .json files and plotting heatmaps.
+#Parameters: another optional Prediction_results object, and an optional boolean for whether you want to substract both plots or not (will return a single plot with the difference) that defaults to False.
 #Returns: printed heatmaps.
 ```
 ![pae](https://user-images.githubusercontent.com/62774640/174699169-3e1f19b3-2ac4-41db-afed-71db8fd18c79.jpeg)
@@ -56,7 +56,7 @@ plot_pae(optional_object_for_comparison, substract=False)
 ```python
 plot_plddt(optional_object_for_comparison)
 #Plots the pLDDT values of the protein (and an additional one for comparison) per AA by reading .pdb files and plotting values of all CA atoms.
-#Parameters: Another optional Prediction_results object.
+#Parameters: an optional Prediction_results object.
 #Returns: a printed plot.
 
 fit(sample_object)
@@ -79,13 +79,13 @@ rmsd(sample_object,start,end)
 view(optional_object_for_comparison)
 #Shows the terciary structure of the protein (and an additional one for comparison) visually. The visual result is interactive.
 #This command does not work on Colab due to widget limitations. Attempting to run it there will throw an exception.
-#Parameters: Another optional Prediction_results object.
+#Parameters: another optional Prediction_results object.
 #Returns: a NGLView object, that would instantly show the protein if not assigned to a variable.
 ```
 
 
 ## Documentation
 
-AlphaFoldXplore can be ran infinitely, or rather, as long as Collab allows you to do so uninterrupted. Hence the usefulness in dropping a long multiFASTA file for it to do its work.
+AlphaFoldXplore can be ran infinitely, or rather, as long as Collab allows you to do so uninterrupted (which usually is about two to three hours in free plans). Hence the usefulness in dropping a long multiFASTA file for it to do its work.
 
 Please note that AlphaFoldXplore will only predict properly sequences of up to 650 residues on a free Colab machine. Using longer sequences with those resources is very likely to crash your session (and for now, lose all your results).

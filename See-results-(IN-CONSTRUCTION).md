@@ -1,6 +1,4 @@
-### IN CONSTRUCTION
-
-## How do results look like?
+## How do results look like, and how do I look at them?
 
 When you finished your predictions, you can visualize them on your local machine or explore its properties. Such functionality is also on Colab, although on a limited way.
 
